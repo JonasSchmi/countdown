@@ -1,3 +1,3 @@
-# Schatiz Count Down
+# Schatzi Countdown
 
-Small coutdown Webpage in HTML which should be hosted via GitHub.
+Small countdown web page in HTML, hosted via GitHub Pages.
