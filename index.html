@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilli ist fast da! 🐶</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <style>
+    :root {
+      --bg1: #ffe3ec;
+      --bg2: #ffd6a5;
+      --card: rgba(255, 255, 255, 0.75);
+      --text: #5a3e36;
+      --accent: #ff7a95;
+      --accent-dark: #e05577;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", "Nunito", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    /* Floating paw prints in the background */
+    .paws { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .paw {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-115vh) rotate(40deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(224, 85, 119, 0.25);
+    }
+
+    .dog {
+      font-size: 5rem;
+      line-height: 1;
+      display: inline-block;
+      animation: wiggle 2.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25%      { transform: rotate(-8deg) translateY(-6px); }
+      50%      { transform: rotate(0deg) translateY(0); }
+      75%      { transform: rotate(8deg) translateY(-6px); }
+    }
+
+    h1 {
+      margin-top: 0.75rem;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+      opacity: 0.85;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .unit {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1rem 0.3rem;
+      box-shadow: 0 6px 16px rgba(224, 85, 119, 0.15);
+    }
+
+    .value {
+      display: block;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+    }
+
+    .date {
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .arrived { display: none; }
+    .is-arrived .countdown, .is-arrived .waiting { display: none; }
+    .is-arrived .arrived { display: block; }
+    .arrived p { margin-top: 1rem; font-size: 1.2rem; }
+
+    .heart { color: var(--accent); }
+    footer { margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7; }
+
+    @media (max-width: 420px) {
+      .card { padding: 2rem 1rem; }
+      .countdown { gap: 0.5rem; }
+      .label { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="paws" id="paws"></div>
+
+  <main class="card" id="card">
+    <div class="dog" id="dog" title="Wuff!">🐶</div>
+
+    <div class="waiting">
+      <h1>Bald ist Lilli da!</h1>
+      <!-- <p class="subtitle">Unser neues Familienmitglied Lilli kommt in …</p> -->
+    </div>
+
+    <div class="countdown">
+      <div class="unit"><span class="value" id="days">0</span><span class="label">Tage</span></div>
+      <div class="unit"><span class="value" id="hours">00</span><span class="label">Stunden</span></div>
+      <div class="unit"><span class="value" id="minutes">00</span><span class="label">Minuten</span></div>
+      <div class="unit"><span class="value" id="seconds">00</span><span class="label">Sekunden</span></div>
+    </div>
+
+    <div class="arrived">
+      <h1>Lilli ist da! 🎉</h1>
+      <p>Willkommen zu Hause, kleine Lilli! 🐾</p>
+    </div>
+
+    <p><span class="date">📅 05.12.2026 · 23:00 Uhr</span></p>
+
+    <footer>Für mein Schatzi <span class="heart">❤</span></footer>
+  </main>
+
+  <script>
+    // Arrival time, German time (CET = UTC+1 in December)
+    const TARGET = new Date("2026-12-05T23:00:00+01:00").getTime();
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+    };
+    const pad = n => String(n).padStart(2, "0");
+
+    function tick() {
+      const diff = TARGET - Date.now();
+      if (diff <= 0) {
+        document.getElementById("card").classList.add("is-arrived");
+        clearInterval(timer);
+        return;
+      }
+      const s = Math.floor(diff / 1000);
+      els.days.textContent = Math.floor(s / 86400);
+      els.hours.textContent = pad(Math.floor(s / 3600) % 24);
+      els.minutes.textContent = pad(Math.floor(s / 60) % 60);
+      els.seconds.textContent = pad(s % 60);
+    }
+    const timer = setInterval(tick, 1000);
+    tick();
+
+    // Floating paw prints
+    const paws = document.getElementById("paws");
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = "paw";
+      p.textContent = "🐾";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.fontSize = 1 + Math.random() * 1.5 + "rem";
+      p.style.animationDuration = 10 + Math.random() * 12 + "s";
+      p.style.animationDelay = -Math.random() * 20 + "s";
+      paws.appendChild(p);
+    }
+
+    // Little surprise when tapping the dog
+    const dogs = ["🐶", "🐕", "🦮", "🐩", "🐕‍🦺"];
+    let d = 0;
+    document.getElementById("dog").addEventListener("click", e => {
+      d = (d + 1) % dogs.length;
+      e.currentTarget.textContent = dogs[d];
+    });
+  </script>
+</body>
+</html>
